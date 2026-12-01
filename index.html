@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تمرين عملي - نتيجة الطالب</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      margin: 24px;
+      line-height: 1.6;
+    }
+    h1 { margin-bottom: 16px; }
+    .row { margin: 14px 0; }
+    input, button { font-size: 16px; padding: 6px 12px; font-family: inherit; }
+    input { width: 240px; text-align: right; }
+    input:focus { outline: 2px solid #ff8000; }
+    #result {
+      border: 2px solid #ff8000;
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 18px;
+      min-height: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>التحقق من نتيجة الطالب</h1>
+
+  <!-- onclick: الزر ينفّذ دالة لما تضغط عليه -->
+  <div class="row">
+    <button onclick="welcome()">اضغط للترحيب</button>
+  </div>
+
+  <div class="row">
+    <input type="text" id="degree" placeholder="اكتب الدرجة">
+    <button onclick="checkResult()">اعرف النتيجة</button>
+  </div>
+
+  <div id="result">النتيجة: </div>
+
+  <script>
+    // رسالة تظهر بمجرد فتح الصفحة
+    window.onload = function () {
+      alert("أهلاً وسهلاً بك في صفحة النتائج!");
+    };
+
+    // alert: رسالة منبثقة
+    function welcome() {
+      alert("أهلاً بك في تمرين JavaScript!");
+    }
+
+    function checkResult() {
+      // getElementById: يوصّلك للعنصر
+      var input = document.getElementById("degree");
+      var result = document.getElementById("result");
+
+      // Number(): يحوّل النص اللي في الخانة لرقم
+      var degree = Number(input.value);
+
+      if (input.value.trim() === "" || isNaN(degree)) {
+        result.innerText = "النتيجة: من فضلك اكتب رقماً صحيحاً";
+        return;
+      }
+
+      // if / else: شرط degree >= 50 يحدد ناجح أو راسب
+      if (degree >= 50) {
+        // innerText: يغيّر نص الصفحة
+        result.innerText = "النتيجة: مبروك، ناجح!";
+      } else {
+        result.innerText = "النتيجة: للأسف، راسب";
+      }
+    }
+  </script>
+
+</body>
+</html>
